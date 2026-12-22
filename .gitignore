@@ -1,0 +1,50 @@
+# === Java compilado ===
+*.class
+*.log
+*.ctxt
+*.mtj.tmp/
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+
+# Ignora JARs gerados, mantendo os drivers JDBC necessários em lib/
+*.jar
+!lib/*.jar
+
+# === Diretórios de build ===
+build/
+dist/
+target/
+out/
+
+# === NetBeans (arquivos locais/privados) ===
+**/nbproject/private/
+**/nbproject/Makefile-*.mk
+**/nbproject/Package-*.bash
+.nb-gradle/
+
+# === Outras IDEs ===
+.idea/
+*.iws
+*.iml
+*.ipr
+.classpath
+.project
+.settings/
+.vscode/
+
+# === Segredos e configurações locais ===
+.env
+.env.*
+*.local.properties
+
+# === Sistema Operacional ===
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
