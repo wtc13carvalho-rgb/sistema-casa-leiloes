@@ -1,5 +1,8 @@
 
 import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /*
@@ -210,15 +213,17 @@ public class listagemVIEW extends javax.swing.JFrame {
             
             ArrayList<ProdutosDTO> listagem = produtosdao.listarProdutos();
             
-            for(int i = 0; i < listagem.size(); i++){
+            for (ProdutosDTO produto : listagem) {
                 model.addRow(new Object[]{
-                    listagem.get(i).getId(),
-                    listagem.get(i).getNome(),
-                    listagem.get(i).getValor(),
-                    listagem.get(i).getStatus()
+                    produto.getId(),
+                    produto.getNome(),
+                    produto.getValor(),
+                    produto.getStatus()
                 });
             }
         } catch (Exception e) {
+            Logger.getLogger(listagemVIEW.class.getName()).log(Level.SEVERE, "Erro ao listar produtos na tela", e);
+            JOptionPane.showMessageDialog(this, "Erro ao carregar a listagem de produtos: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
     
     }
