@@ -1,3 +1,5 @@
+import javax.swing.JOptionPane;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -140,17 +142,51 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
+        String nome = cadastroNome.getText().trim();
+        String valorTexto = cadastroValor.getText().trim();
+
+        if (nome.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Informe o nome do produto.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            cadastroNome.requestFocus();
+            return;
+        }
+
+        if (valorTexto.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Informe o valor do produto.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            cadastroValor.requestFocus();
+            return;
+        }
+
+        int valor;
+        try {
+            valor = Integer.parseInt(valorTexto);
+            if (valor <= 0) {
+                JOptionPane.showMessageDialog(this, "Informe um valor inteiro maior que zero.", "Aviso", JOptionPane.WARNING_MESSAGE);
+                cadastroValor.requestFocus();
+                return;
+            }
+        } catch (NumberFormatException erro) {
+            JOptionPane.showMessageDialog(this, "O valor deve ser um número inteiro válido.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            cadastroValor.requestFocus();
+            return;
+        }
+
         ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
-        String status = "A Venda";
         produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
-        produto.setStatus(status);
-        
+        produto.setValor(valor);
+        produto.setStatus("A Venda");
+
         ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
-        
+        boolean cadastrado = produtodao.cadastrarProduto(produto);
+
+        if (cadastrado) {
+            JOptionPane.showMessageDialog(this, "Produto cadastrado com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+            cadastroNome.setText("");
+            cadastroValor.setText("");
+            cadastroNome.requestFocus();
+        } else {
+            JOptionPane.showMessageDialog(this, "Não foi possível cadastrar o produto. Verifique a conexão com o banco de dados.", "Erro", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutosActionPerformed
