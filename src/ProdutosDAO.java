@@ -43,31 +43,69 @@ public class ProdutosDAO {
     }
 
     public ArrayList<ProdutosDTO> listarProdutos() {
-        ArrayList<ProdutosDTO> listagem = new ArrayList<>();
         String sql = "SELECT id, nome, valor, status FROM produtos ORDER BY id";
+        return executarConsulta(sql, null);
+    }
+
+    public ArrayList<ProdutosDTO> listarProdutosVendidos() {
+        String sql = "SELECT id, nome, valor, status FROM produtos WHERE status = ? ORDER BY id";
+        return executarConsulta(sql, "Vendido");
+    }
+
+    private ArrayList<ProdutosDTO> executarConsulta(String sql, String statusFiltro) {
+        ArrayList<ProdutosDTO> listagem = new ArrayList<>();
 
         try (Connection conn = new conectaDAO().connectDB()) {
             if (conn == null) {
                 return listagem;
             }
 
-            try (PreparedStatement prep = conn.prepareStatement(sql);
-                 ResultSet resultset = prep.executeQuery()) {
+            try (PreparedStatement prep = conn.prepareStatement(sql)) {
+                if (statusFiltro != null) {
+                    prep.setString(1, statusFiltro);
+                }
 
-                while (resultset.next()) {
-                    ProdutosDTO produto = new ProdutosDTO();
-                    produto.setId(resultset.getInt("id"));
-                    produto.setNome(resultset.getString("nome"));
-                    produto.setValor(resultset.getInt("valor"));
-                    produto.setStatus(resultset.getString("status"));
-                    listagem.add(produto);
+                try (ResultSet resultset = prep.executeQuery()) {
+                    while (resultset.next()) {
+                        listagem.add(mapearProduto(resultset));
+                    }
                 }
             }
         } catch (SQLException erro) {
-            LOGGER.log(Level.SEVERE, "Erro ao listar produtos", erro);
+            LOGGER.log(Level.SEVERE, "Erro ao consultar produtos", erro);
         }
 
         return listagem;
+    }
+
+    private ProdutosDTO mapearProduto(ResultSet resultset) throws SQLException {
+        ProdutosDTO produto = new ProdutosDTO();
+        produto.setId(resultset.getInt("id"));
+        produto.setNome(resultset.getString("nome"));
+        produto.setValor(resultset.getInt("valor"));
+        produto.setStatus(resultset.getString("status"));
+        return produto;
+    }
+
+    public boolean venderProduto(int id) {
+        String sql = "UPDATE produtos SET status = ? WHERE id = ? AND status <> ?";
+
+        try (Connection conn = new conectaDAO().connectDB()) {
+            if (conn == null) {
+                return false;
+            }
+
+            try (PreparedStatement prep = conn.prepareStatement(sql)) {
+                prep.setString(1, "Vendido");
+                prep.setInt(2, id);
+                prep.setString(3, "Vendido");
+
+                return prep.executeUpdate() > 0;
+            }
+        } catch (SQLException erro) {
+            LOGGER.log(Level.SEVERE, "Erro ao vender produto", erro);
+            return false;
+        }
     }
 
 }
