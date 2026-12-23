@@ -6,7 +6,7 @@ O **LeiloesTDSat** é uma aplicação desktop desenvolvida em **Java (Swing)** p
 
 Este repositório representa a etapa inicial do versionamento do projeto, estruturado com **Git** e **GitHub** para garantir rastreabilidade, controle de mudanças e boas práticas de gerenciamento de configuração de software.
 
-> **Status:** Implementação inicial versionada (telas `cadastroVIEW` e `listagemVIEW`, DTO e estrutura de conexão/DAO prontos para evolução nas próximas etapas).
+> **Status:** Funcionalidades da Atividade 2 implementadas (`cadastroVIEW` como tela principal, cadastro com validação e feedback, listagem integrada ao MySQL `uc11` e correções de bug na navegação e conexão).
 
 ## Tecnologias Utilizadas
 
@@ -71,12 +71,24 @@ mkdir -p out
 javac -encoding UTF-8 -cp lib/mysql-connector-java-8.0.21.jar -d out src/*.java
 ```
 
+## Funcionalidades Implementadas
+
+- **Tela principal configurada:** `cadastroVIEW` definida em `nbproject/project.properties` (`main.class=cadastroVIEW`).
+- **Cadastro de produtos (`ProdutosDAO.cadastrarProduto` + `cadastroVIEW`):** inserção segura via `PreparedStatement` com `try-with-resources`, validação de nome e valor inteiro positivo, mensagens de sucesso/erro (`JOptionPane`) e limpeza automática dos campos.
+- **Listagem de produtos (`ProdutosDAO.listarProdutos` + `listagemVIEW`):** consulta `SELECT id, nome, valor, status FROM produtos ORDER BY id`, preenchimento da `JTable` e tratamento visível de erros com log.
+- **Correções de bug:** fechamento da tela `listagemVIEW` alterado para `DISPOSE_ON_CLOSE` (não encerra o sistema inteiro) e formatação da mensagem de erro em `conectaDAO`.
+
 ## Controle de Versão
 
 - **Branch principal:** `main`
-- **Commits iniciais:**
+- **Histórico de commits:**
   - `Projeto inicial` — código-fonte `LeiloesTDSat`, metadados NetBeans, drivers JDBC em `lib/`, script `database/uc11.sql` e `.gitignore`.
-  - `docs: adiciona README.md com documentação inicial do projeto` — documentação completa do repositório.
+  - `docs: adiciona README.md com documentação inicial do projeto` — documentação inicial do repositório.
+  - `feat: define cadastroVIEW como tela principal do projeto` — configuração de `main.class=cadastroVIEW`.
+  - `feat: implementa cadastro de produtos no banco de dados com validacao e feedback` — persistência com `PreparedStatement`, validação e mensagens ao usuário.
+  - `feat: implementa listagem de produtos a partir do banco de dados` — leitura real do banco `uc11` na `JTable`.
+  - `Correção de bug em fechamento da listagem e mensagem de erro de conexão` — `DISPOSE_ON_CLOSE` em `listagemVIEW` e separador de erro em `conectaDAO`.
+  - `docs: atualiza README.md com funcionalidades da Atividade 2` — atualização da documentação.
 
 ## Autor
 
